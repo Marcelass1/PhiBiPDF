@@ -22,3 +22,6 @@ Added 26 static tool guide pages, four short guides, about/privacy/terms/contact
 
 ## Icon edition
 All 26 available tools have local SVG icons on the home grid, active workspace and SEO guide pages. No external icon service is needed. Existing conversion limitations remain.
+
+## Deployment hardening
+Node 22 is pinned. GitHub Actions checks syntax, page/icon presence and the production build. Run `node scripts/check-site.mjs` before building and `node scripts/check-site.mjs dist` after building. Cloudflare Pages serves the included 404 page and security headers. Tool routes are static pages and the editor uses hash navigation, so no wildcard redirect is necessary. Set the final HTTPS domain using configure-site.mjs before launch. Do not publish placeholder contact or advertising details. These checks are structural, not functional browser tests.

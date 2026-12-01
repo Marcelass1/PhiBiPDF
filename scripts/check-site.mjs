@@ -1,0 +1,5 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import path from 'node:path';
+const root=process.argv[2]||'public';const paths=JSON.parse(fs.readFileSync('site-paths.json','utf8'));const tools=paths.filter(p=>p.startsWith('/tools/'));assert.equal(tools.length,26);assert.equal(new Set(paths).size,paths.length);
+for(const p of paths){const file=p==='/'?(root==='public'?'index.html':path.join(root,'index.html')):path.join(root,p.slice(1),'index.html');assert.ok(fs.existsSync(file),'Missing '+file);const html=fs.readFileSync(file,'utf8');assert.match(html,/<title>/);if(p.startsWith('/tools/')){const id=p.split('/')[2];assert.ok(fs.existsSync(path.join(root,'icons',id+'.svg')),'Missing icon '+id);assert.ok(html.includes('/icons/'+id+'.svg'),'Missing icon reference '+id);}}
+for(const p of ['favicon.svg','robots.txt','404.html','_headers'])assert.ok(fs.existsSync(path.join(root,p)),'Missing '+p);
+console.log('Verified '+paths.length+' pages and '+tools.length+' icons in '+root);
