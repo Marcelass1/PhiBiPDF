@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - run: node --check src.js
       - run: node scripts/check-site.mjs
+      - run: node scripts/check-tools.mjs
       - run: node scripts/test-pdf.mjs
       - run: npm run build
       - run: node scripts/check-site.mjs dist

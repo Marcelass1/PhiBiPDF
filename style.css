@@ -38,3 +38,5 @@ body{min-height:100vh;background:radial-gradient(ellipse at 10% 10%,#8655ed25,tr
 
 /* Small-screen usability */
 @media(max-width:420px){header{flex-wrap:wrap;gap:8px}.nav{margin-inline-start:auto}.tile{min-width:0;padding:12px}.tile h3{overflow-wrap:anywhere}.tool-heading h1{font-size:34px;overflow-wrap:anywhere}.file{flex-wrap:wrap}.file span{flex-basis:100%}.options input{width:100%;min-width:0}.hero{padding:20px}.hero h1{font-size:36px}}.nav button,.nav select,.file button{min-height:44px}.guide-links a{padding-block:5px}.options input{max-width:100%}
+
+.tool-search{display:block;width:100%;max-width:520px;padding:14px 16px;border:1px solid #8274a8;border-radius:12px;background:transparent;color:inherit;font:inherit;margin:12px 0}.tile[hidden]{display:none!important}.search-count{font-size:.85rem;opacity:.8}.tool-search:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
