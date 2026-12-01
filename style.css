@@ -35,3 +35,6 @@ body{min-height:100vh;background:radial-gradient(ellipse at 10% 10%,#8655ed25,tr
 .tool-icon[data-tool="pdf-to-html"]{--icon-color:#f472b6}
 .tool-icon[data-tool="text-to-pdf"]{--icon-color:#a78bfa}
 .tool-icon[data-tool="pdf-to-text"]{--icon-color:#a78bfa}
+
+/* Small-screen usability */
+@media(max-width:420px){header{flex-wrap:wrap;gap:8px}.nav{margin-inline-start:auto}.tile{min-width:0;padding:12px}.tile h3{overflow-wrap:anywhere}.tool-heading h1{font-size:34px;overflow-wrap:anywhere}.file{flex-wrap:wrap}.file span{flex-basis:100%}.options input{width:100%;min-width:0}.hero{padding:20px}.hero h1{font-size:36px}}.nav button,.nav select,.file button{min-height:44px}.guide-links a{padding-block:5px}.options input{max-width:100%}
